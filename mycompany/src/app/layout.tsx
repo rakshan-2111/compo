@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { LenisProvider } from '@/components/providers/lenis-provider';
 import { Navbar } from '@/components/layout/navbar';
@@ -7,17 +7,31 @@ import { Footer } from '@/components/layout/footer';
 import { WhatsAppFab } from '@/components/layout/whatsapp-fab';
 import { siteConfig } from '@/data/site';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  style: ['normal', 'italic'],
+const cormorant = localFont({
+  src: [
+    {
+      path: './fonts/cormorant-normal.woff2',
+      weight: '300 500',
+      style: 'normal',
+    },
+    {
+      path: './fonts/cormorant-italic.woff2',
+      weight: '300 500',
+      style: 'italic',
+    },
+  ],
   variable: '--font-cormorant',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
+const inter = localFont({
+  src: [
+    {
+      path: './fonts/inter-normal.woff2',
+      weight: '300 500',
+      style: 'normal',
+    },
+  ],
   variable: '--font-inter',
   display: 'swap',
 });

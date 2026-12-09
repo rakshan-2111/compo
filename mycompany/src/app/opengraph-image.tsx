@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
 export const alt = 'Gravitax Innovations — Software built with quiet weight.';
 export const size = {
   width: 1200,
