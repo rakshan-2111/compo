@@ -4,6 +4,7 @@ export const projectTypes = [
   'Foundation Web',
   'Custom Software',
   'Mobile App',
+  'Product Demo',
   'UI/UX Architecture',
   'Cloud & Support',
 ] as const;
@@ -25,6 +26,7 @@ export const timelines = [
 
 export const contactSubmissionSchema = z.object({
   projectType: z.string().min(2, 'Please select a project discipline.'),
+  productInterest: z.string().max(120).optional(),
   budgetINR: z.string().min(2, 'Please select an indicative INR range.'),
   timeline: z.string().min(2, 'Please select a target timeline.'),
   details: z

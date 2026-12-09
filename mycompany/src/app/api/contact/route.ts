@@ -66,6 +66,7 @@ export async function POST(request: Request) {
         ${data.company ? `<p><strong>Company:</strong> ${escapeHtml(data.company)}</p>` : ''}
         <hr />
         <p><strong>Project Type:</strong> ${escapeHtml(data.projectType)}</p>
+        ${data.productInterest ? `<p><strong>Product Interest:</strong> ${escapeHtml(data.productInterest)}</p>` : ''}
         <p><strong>Budget (INR):</strong> ${escapeHtml(data.budgetINR)}</p>
         <p><strong>Timeline:</strong> ${escapeHtml(data.timeline)}</p>
         ${data.referenceUrl ? `<p><strong>Reference URL:</strong> ${escapeHtml(data.referenceUrl)}</p>` : ''}

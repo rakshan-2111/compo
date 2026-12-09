@@ -14,8 +14,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const navLinks = [
   { number: '01', href: '/work', label: 'Work' },
   { number: '02', href: '/services', label: 'Services' },
-  { number: '03', href: '/about', label: 'Studio' },
-  { number: '04', href: '/contact', label: 'Contact' },
+  { number: '03', href: '/products', label: 'Products' },
+  { number: '04', href: '/about', label: 'Studio' },
+  { number: '05', href: '/contact', label: 'Contact' },
 ];
 
 export function Navbar() {

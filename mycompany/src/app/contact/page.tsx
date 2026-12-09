@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage({
   searchParams,
 }: {
-  searchParams: { type?: string };
+  searchParams: { type?: string; product?: string };
 }) {
   return (
     <section className="pt-36 pb-28 sm:pt-44">
@@ -24,7 +24,10 @@ export default function ContactPage({
 
         <div className="mt-14 grid gap-14 border-t border-rule pt-14 lg:grid-cols-12">
           <div id="quote" className="lg:col-span-8">
-            <QuoteWizardForm defaultProjectType={searchParams.type} />
+            <QuoteWizardForm
+              defaultProjectType={searchParams.type}
+              defaultProduct={searchParams.product}
+            />
           </div>
 
           <aside className="space-y-8 lg:col-span-4">

@@ -12,21 +12,31 @@ import {
 } from '@/lib/contact-schema';
 import { Button } from '@/components/ui/button';
 
+import { productsData } from '@/data/products';
+
 const stepLabels = ['Discipline', 'Budget & Timeline', 'Scope', 'Contact'];
 
 interface QuoteWizardFormProps {
   defaultProjectType?: string;
+  defaultProduct?: string;
 }
 
-export function QuoteWizardForm({ defaultProjectType }: QuoteWizardFormProps) {
+export function QuoteWizardForm({ defaultProjectType, defaultProduct }: QuoteWizardFormProps) {
   const [step, setStep] = useState(0);
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const initialType =
-    projectTypes.find((t) => t.toLowerCase() === defaultProjectType?.toLowerCase()) ||
-    'Foundation Web';
+  const matchedProduct = productsData.find(
+    (p) =>
+      p.slug.toLowerCase() === defaultProduct?.toLowerCase() ||
+      p.name.toLowerCase() === defaultProduct?.toLowerCase()
+  );
+
+  const initialType = matchedProduct
+    ? 'Product Demo'
+    : projectTypes.find((t) => t.toLowerCase() === defaultProjectType?.toLowerCase()) ||
+      'Foundation Web';
 
   const {
     register,
@@ -40,9 +50,12 @@ export function QuoteWizardForm({ defaultProjectType }: QuoteWizardFormProps) {
     mode: 'onBlur',
     defaultValues: {
       projectType: initialType,
+      productInterest: matchedProduct?.name || '',
       budgetINR: '₹30,000 – ₹75,000',
       timeline: '1 – 2 months',
-      details: '',
+      details: matchedProduct
+        ? `Interested in a live walkthrough and customization scope for ${matchedProduct.name}.`
+        : '',
       referenceUrl: '',
       name: '',
       email: '',
@@ -53,6 +66,7 @@ export function QuoteWizardForm({ defaultProjectType }: QuoteWizardFormProps) {
   });
 
   const selectedType = watch('projectType');
+  const selectedProduct = watch('productInterest');
   const selectedBudget = watch('budgetINR');
   const selectedTimeline = watch('timeline');
 
@@ -219,6 +233,29 @@ export function QuoteWizardForm({ defaultProjectType }: QuoteWizardFormProps) {
               <p role="alert" className="mt-2 text-xs text-red-700">
                 {errors.projectType.message}
               </p>
+            )}
+            {selectedType === 'Product Demo' && (
+              <div className="mt-5 border-t border-rule pt-5">
+                <label
+                  htmlFor="product-interest"
+                  className="block text-[11px] uppercase tracking-[0.2em] text-ink-muted"
+                >
+                  Select Product
+                </label>
+                <select
+                  id="product-interest"
+                  value={selectedProduct || ''}
+                  onChange={(e) => setValue('productInterest', e.target.value)}
+                  className="mt-2 min-h-[48px] w-full border border-rule bg-paper px-4 py-2.5 text-sm text-ink focus:border-ink"
+                >
+                  <option value="">Choose a product system...</option>
+                  {productsData.map((prod) => (
+                    <option key={prod.slug} value={prod.name}>
+                      {prod.number} — {prod.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
             )}
           </fieldset>
         )}

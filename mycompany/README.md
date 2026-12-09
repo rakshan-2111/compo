@@ -49,3 +49,20 @@ Open [http://localhost:3000](http://localhost:3000).
    - Verified facts from `https://www.thesunshineinfo.com/` are included; unverified internal KPIs/screenshots/quotes are omitted and marked `TODO`.
 5. **About & Legal Review** — `src/app/about/page.tsx`, `src/app/privacy-policy/page.tsx`, `src/app/terms/page.tsx`:
    - Add verified leadership details and obtain legal counsel sign-off.
+
+---
+
+## Adding a New Product & Animated Demo Scene
+
+1. **Register product metadata** in `src/data/products.ts`:
+   - Add the new slug to `ProductSlug` and append a `ProductItem` entry with `number`, `slug`, `name`, `category`, `summary`, `features`, `howItWorks`, and `whoItIsFor`.
+2. **Create a scene module** under `src/components/products/demos/<slug>-scenes.tsx`:
+   - Export a `DemoScene[]` array using `BrowserMockup`, `PhoneMockup`, `TypedText`, `CountUpValue`, and `DemoCursor` from `src/components/products/demos/ui-primitives.tsx`.
+3. **Register the lazy loader** in `src/components/products/demos/registry.ts` under `demoLoaders`.
+
+### Optional: Recording a Demo to MP4 (WhatsApp / LinkedIn)
+
+The site runs crisp code-driven demos with zero heavy video bundles. If you want an MP4 clip to share on WhatsApp or LinkedIn:
+1. Open `/products/<slug>` in Chrome (`npm run dev` or production URL).
+2. Click **Restart** on the demo player and record the stage window using **QuickTime Player** (`Cmd + Shift + 5` on macOS) or **OBS Studio** at 60fps.
+3. Convert or compress to MP4 (`ffmpeg -i recording.mov -vf "scale=1280:-2" -c:v libx264 -pix_fmt yuv420p -crf 20 demo.mp4`).
